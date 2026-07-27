@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:layout_centerInParent="true">
+		<EditText
+			android:id="@+id/PeerAddressEditText"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:inputType="text|textNoSuggestions"
+			android:hint="PeerAddress / BSSID (optional)"/>
+		<EditText
+			android:id="@+id/SsidEditText"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:inputType="text|textNoSuggestions"
+			android:hint="SSID"/>
+		<EditText
+			android:id="@+id/PskEditText"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:inputType="textPassword"
+			android:hint="PSK"/>
+		<Button
+			android:id="@+id/StartGOButton"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:text="GO"/>
+		<Button
+			android:id="@+id/StartClientButton"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:text="Client"/>
+		<Button
+			android:id="@+id/CancelButton"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:text="Cancel"/>
+	</LinearLayout>
+</RelativeLayout>

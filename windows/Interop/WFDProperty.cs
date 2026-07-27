@@ -1,0 +1,14 @@
+﻿namespace wfd_windows.Interop;
+
+internal enum WFDProperty
+{
+    wfd_opcode_capabilities = 1,
+    PROPERTY_CROSS_CONNECT = 6,
+    PROPERTY_PREVENTCONNECT = 7,
+    PROPERTY_RESET_ROLE_PORTS = 8,
+    PROPERTY_CLIENT_LIMIT = 9,
+    PROPERTY_DEVICE_MODE_INFO = 12,
+    PROPERTY_PERSISTENT_GROUP_ID_LIST = 13,
+    PROPERTY_ADD_DEVICE_PROFILE = 16,
+    PROPERTY_REMOVE_DEVICE_PROFILE = 17,
+}

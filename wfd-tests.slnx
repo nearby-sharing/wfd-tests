@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="android/wfd-android.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="linux/wfd-linux.csproj" />
+  <Project Path="windows/wfd-windows.csproj" />
+</Solution>
