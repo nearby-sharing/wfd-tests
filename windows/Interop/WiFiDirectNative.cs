@@ -36,6 +36,9 @@ internal static partial class WiFiDirectNative
     [DllImport("wlanapi.dll", EntryPoint = "WFDStartOpenSessionInt")]
     public static extern unsafe uint WFDStartOpenSessionInt(SafeHandle hClientHandle, InlineMacAddress pDeviceAddress, void* pvContext, WFD_OPEN_SESSION_COMPLETE_CALLBACK pfnCallback, PCWSTR profileString, nint fireWallConfiguration, out SafeFileHandle phSessionHandle);
 
+    [DllImport("wlanapi.dll", EntryPoint = "WFDGetSessionEndpointPairsInt")]
+    public static extern unsafe uint WFDGetSessionEndpointPairsInt(HANDLE hSession, out WFD_SESSION_ENDPOINT_PAIR a, out WFD_SESSION_ENDPOINT_PAIR b);
+
     public static unsafe uint WFDStartOpenSessionInt(SafeHandle hClientHandle, PhysicalAddress pDeviceAddress, nint pvContext, WFD_OPEN_SESSION_COMPLETE_CALLBACK pfnCallback, string profileString, nint fireWallConfiguration, out SafeFileHandle phSessionHandle)
     {
         ushort* pProfileString = Utf16StringMarshaller.ConvertToUnmanaged(profileString);

@@ -3,11 +3,13 @@ using System.CommandLine;
 using System.CommandLine.Parsing;
 using System.Diagnostics;
 using System.Net.NetworkInformation;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using wfd_windows;
 using wfd_windows.Interop;
+using Windows.Win32.Networking.WinSock;
 using static wfd_windows.Interop.WiFiDirectNative;
 using static Windows.Win32.PInvoke;
 
@@ -212,6 +214,16 @@ static unsafe (SafeFileHandle hSession, Task connectionPromise) StartSession(Saf
                 _ = promise.TrySetResult();
             else
                 _ = promise.TrySetException(new Exception($"error={dwError} reason={dwReasonCode}"));
+
+            if (dwError != 0)
+                return;
+
+            var result = WFDGetSessionEndpointPairsInt(hSession, out var endpointPair, out _);
+            if (result != 0)
+                return;
+
+            var remoteAddress = Unsafe.As<IN_ADDR, InlineIpv4Address>(ref endpointPair.RemoteAddress.Ipv4.sin_addr).ToIPAddress();
+            Console.WriteLine($"Remote Address: {remoteAddress}");
         },
         profile,
         fireWallConfiguration: 0,
