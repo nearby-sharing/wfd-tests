@@ -24,6 +24,13 @@ sudp ip link set dev nlmon0 up
 sudo wireshark
 ```
 
+## Logging
+
+```shell
+sudo wpa_cli log_level debug
+sudo journalctl -u wpa_supplicant -f
+```
+
 ## License
 
 This sample is licensed under the [MIT License](../LICENSE.txt).
