@@ -34,17 +34,16 @@ internal static partial class WiFiDirectNative
     public static partial uint WFDRegisterNotificationInt(SafeFileHandle handle, WFDNotificationSource sources, [MarshalAs(UnmanagedType.Bool)] bool ignoreDuplicates, NotificationCallback callback, nint context, nint reserved);
 
     [DllImport("wlanapi.dll", EntryPoint = "WFDStartOpenSessionInt")]
-    public static extern unsafe uint WFDStartOpenSessionInt(SafeHandle hClientHandle, in byte* pDeviceAddress, void* pvContext, WFD_OPEN_SESSION_COMPLETE_CALLBACK pfnCallback, PCWSTR profileString, nint fireWallConfiguration, out SafeFileHandle phSessionHandle);
+    public static extern unsafe uint WFDStartOpenSessionInt(SafeHandle hClientHandle, InlineMacAddress pDeviceAddress, void* pvContext, WFD_OPEN_SESSION_COMPLETE_CALLBACK pfnCallback, PCWSTR profileString, nint fireWallConfiguration, out SafeFileHandle phSessionHandle);
 
     public static unsafe uint WFDStartOpenSessionInt(SafeHandle hClientHandle, PhysicalAddress pDeviceAddress, nint pvContext, WFD_OPEN_SESSION_COMPLETE_CALLBACK pfnCallback, string profileString, nint fireWallConfiguration, out SafeFileHandle phSessionHandle)
     {
         ushort* pProfileString = Utf16StringMarshaller.ConvertToUnmanaged(profileString);
         try
         {
-            fixed (byte* pAddress = pDeviceAddress.GetAddressBytes())
-            {
-                return WFDStartOpenSessionInt(hClientHandle, pAddress, (void*)pvContext, pfnCallback, (char*)pProfileString, fireWallConfiguration, out phSessionHandle);
-            }
+            InlineMacAddress addressNative = new();
+            pDeviceAddress.GetAddressBytes().CopyTo(addressNative);
+            return WFDStartOpenSessionInt(hClientHandle, addressNative, (void*)pvContext, pfnCallback, (char*)pProfileString, fireWallConfiguration, out phSessionHandle);
         }
         finally
         {
